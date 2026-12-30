@@ -2,110 +2,59 @@ import { useEffect, useRef } from 'react';
 import './Panel.css';
 
 /**
- * Base Panel Component
- * Provides expandable/collapsible sidebar functionality
- * Used by both Learn and Challenge panels
+ * Sidebar that slides in from one side. While closed it is inert, so nothing
+ * in it can be focused or read out.
  */
 export default function Panel({
-  side = 'left', // 'left' or 'right'
+  side = 'left',
   isOpen,
-  onToggle,
+  onClose,
   title,
   icon,
-  accentColor,
-  children,
+  accentColor = '#8c7ae6',
   width = 400,
-  showToggleButton = true // Allow hiding the floating edge button
+  children,
 }) {
-  const panelRef = useRef(null);
+  const closeRef = useRef(null);
 
-  // Trap focus when panel is open
+  // Move focus in on opening, and put it back on closing.
   useEffect(() => {
-    if (isOpen && panelRef.current) {
-      const focusableElements = panelRef.current.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
-
-      if (focusableElements.length > 0) {
-        focusableElements[0].focus();
-      }
-    }
+    if (!isOpen) return undefined;
+    const opener = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
   }, [isOpen]);
 
-  // Close on Escape key
   useEffect(() => {
+    if (!isOpen) return undefined;
     const handleEscape = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        onToggle();
-      }
+      if (e.key === 'Escape') onClose();
     };
-
-    if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
-      return () => document.removeEventListener('keydown', handleEscape);
-    }
-  }, [isOpen, onToggle]);
-
-  const panelStyle = {
-    '--panel-width': `${width}px`,
-    '--accent-color': accentColor || '#8c7ae6'
-  };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, onClose]);
 
   return (
     <>
-      {/* Toggle Button (only show if showToggleButton is true) */}
-      {showToggleButton && (
-        <button
-          className={`panel-toggle panel-toggle-${side} ${isOpen ? 'open' : ''}`}
-          onClick={onToggle}
-          aria-label={`${isOpen ? 'Close' : 'Open'} ${title}`}
-          aria-expanded={isOpen}
-          style={{ [side]: isOpen ? `${width}px` : '0' }}
-        >
-          <span className="panel-toggle-icon">{icon}</span>
-          <span className="panel-toggle-text">{title}</span>
-          <span className="panel-toggle-arrow">
-            {side === 'left' ? (isOpen ? '◀' : '▶') : (isOpen ? '▶' : '◀')}
-          </span>
-        </button>
-      )}
-
-      {/* Panel Overlay (mobile only) */}
-      {isOpen && (
-        <div
-          className="panel-overlay"
-          onClick={onToggle}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Panel Content */}
+      {isOpen && <div className="panel-overlay" onClick={onClose} aria-hidden="true" />}
       <aside
-        ref={panelRef}
         className={`panel panel-${side} ${isOpen ? 'open' : ''}`}
-        style={panelStyle}
+        style={{ '--panel-width': `${width}px`, '--accent-color': accentColor }}
         aria-label={title}
-        role="complementary"
+        inert={!isOpen}
       >
-        {/* Panel Header */}
         <div className="panel-header">
           <div className="panel-title">
-            <span className="panel-icon">{icon}</span>
+            <span className="panel-icon" aria-hidden="true">{icon}</span>
             <h2>{title}</h2>
           </div>
-          <button
-            className="panel-close"
-            onClick={onToggle}
-            aria-label={`Close ${title}`}
-          >
+          <button ref={closeRef} className="panel-close" onClick={onClose} aria-label={`Close ${title}`}>
             ✕
           </button>
         </div>
-
-        {/* Panel Body */}
-        <div className="panel-body">
-          {children}
-        </div>
+        <div className="panel-body">{children}</div>
       </aside>
     </>
   );

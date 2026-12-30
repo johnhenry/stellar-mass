@@ -394,5 +394,7 @@ export const SIMPLIFICATIONS = [
   'The 8 and 20 M☉ boundaries between white dwarf, neutron star and black hole are blurry. Composition, spin and a companion star can change the outcome.',
   'Planet radii follow Solar System examples. A real planet of the same mass can be larger or smaller, depending on what it is made of.',
   'Luminosity uses the piecewise mass-luminosity relation. Giant, supergiant and remnant masses are rough representative values. Brown dwarfs are shown at an age of 1 billion years.',
+  'The giant and supergiant views show the hottest core a star reaches. It spends most of that late stage fusing helium.',
+  'Lifetimes are a rough fuel-over-brightness estimate and can be out by a factor of two or so.',
   'The Chandrasekhar limit (1.4 M☉) and the TOV limit (about 2.2 M☉, still uncertain) apply to the mass of the remnant, not of the original star.',
 ];

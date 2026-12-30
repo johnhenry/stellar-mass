@@ -23,7 +23,21 @@
         "- Earth = 0.000003 M☉ (very tiny compared to the Sun!)",
         "- Jupiter = 0.001 M☉ (1000 times less than the Sun)",
         "",
-        "**Try it yourself:** Move the slider to see objects of different masses!"
+        "**Try it yourself:** Move the mass slider to see objects of different masses!"
+      ],
+      "actions": [
+        {
+          "label": "Show Earth",
+          "preset": "Earth"
+        },
+        {
+          "label": "Show Jupiter",
+          "preset": "Jupiter"
+        },
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        }
       ]
     },
     {
@@ -50,7 +64,17 @@
         "",
         "Planets don't have enough mass to create fusion in their cores. That's why they don't glow like stars - they only reflect light from their star!",
         "",
-        "**Activity:** Set the mass to 0.000003 (Earth) and then to 0.001 (Jupiter). Notice the difference!"
+        "**Activity:** Look at Earth (0.000003 M☉), then Jupiter (0.001 M☉). Compare their sizes and gravity!"
+      ],
+      "actions": [
+        {
+          "label": "Show Earth",
+          "preset": "Earth"
+        },
+        {
+          "label": "Show Jupiter",
+          "preset": "Jupiter"
+        }
       ]
     },
     {
@@ -75,6 +99,12 @@
         "They glow a little bit from leftover heat from when they formed, but they get cooler and dimmer over time.",
         "",
         "**Fun fact:** Brown dwarfs can be the same size as Jupiter, but they're much heavier (more mass in the same space)!"
+      ],
+      "actions": [
+        {
+          "label": "Show Brown Dwarf",
+          "preset": "Brown Dwarf"
+        }
       ]
     },
     {
@@ -94,12 +124,12 @@
         "**Red Dwarfs** (0.08 - 0.45 M☉):",
         "- The smallest, coolest stars",
         "- Glow red or orange",
-        "- Live for trillions of years!",
+        "- Can live for hundreds of billions to trillions of years!",
         "",
-        "**Sun-like Stars** (0.45 - 8 M☉):",
+        "**Sun-like and Middleweight Stars** (0.45 - 8 M☉):",
         "- Medium-sized stars (like our Sun)",
         "- Glow yellow or white",
-        "- Live for billions of years",
+        "- Live from tens of millions to tens of billions of years",
         "",
         "**Massive Stars** (8+ M☉):",
         "- The biggest, hottest stars",
@@ -107,6 +137,20 @@
         "- Live only millions of years (they burn fast!)",
         "",
         "**Remember:** More massive stars burn brighter but die faster!"
+      ],
+      "actions": [
+        {
+          "label": "Show Red Dwarf",
+          "preset": "Red Dwarf"
+        },
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        },
+        {
+          "label": "Show Sirius",
+          "preset": "Sirius"
+        }
       ]
     },
     {
@@ -119,7 +163,7 @@
         "",
         "### How Black Holes Form",
         "",
-        "When a massive star (more than 20 M☉) runs out of fuel, it collapses and creates a black hole. All that mass gets squeezed into an incredibly small point!",
+        "When a very massive star (more than about 20 M☉) runs out of fuel, its core collapses and creates a black hole. All that mass gets squeezed into an incredibly small point!",
         "",
         "### Why They're Black",
         "",
@@ -127,11 +171,17 @@
         "",
         "### The Accretion Disk",
         "",
-        "Matter falling into a black hole forms a spinning disk around it called an accretion disk. This disk gets so hot that it glows brightly - even though the black hole itself is dark!",
+        "When there is matter nearby, what falls toward a black hole forms a spinning disk around it called an accretion disk. This disk gets so hot that it glows brightly - even though the black hole itself is dark!",
         "",
         "**Amazing fact:** If you could put all of Earth's mass into a ball the size of a marble, it would be a black hole!",
         "",
-        "**Try it:** Set the mass to 10 M☉ to see a black hole with its glowing accretion disk!"
+        "**Try it:** Press \"Show Black Hole\" to see what a 30 M☉ star leaves behind, then turn on the accretion disk in the 3D view!"
+      ],
+      "actions": [
+        {
+          "label": "Show Black Hole",
+          "preset": "Black Hole"
+        }
       ]
     }
   ]

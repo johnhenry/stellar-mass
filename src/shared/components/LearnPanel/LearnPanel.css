@@ -7,6 +7,8 @@
 }
 
 .lesson-list {
+  max-height: 32vh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -126,7 +128,7 @@
   background: #4ade80;
   border: none;
   border-radius: 4px;
-  color: white;
+  color: #10240f;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -143,7 +145,7 @@
   padding: 6px 12px;
   background: #4ade80;
   border-radius: 4px;
-  color: white;
+  color: #10240f;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -230,38 +232,24 @@
   text-decoration: underline;
 }
 
-/* Interactive Elements */
+/* Buttons that drive the explorer */
 
-.interactive-prompt {
-  background: #8c7ae6;
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.lesson-action {
   background: linear-gradient(135deg, #8c7ae6 0%, #6ab0f3 100%);
-  padding: 12px 16px;
+  border: none;
   border-radius: 6px;
-  color: white !important;
-  font-weight: 500;
-  margin: 12px 0;
+  color: #111;
   cursor: pointer;
-  transition: all 150ms;
-}
-
-.interactive-prompt:hover {
-  transform: translateX(4px);
-  box-shadow: 0 2px 8px rgba(140, 122, 230, 0.3);
-}
-
-.interactive-item {
-  background: rgba(140, 122, 230, 0.1);
-  padding: 8px 12px;
-  border-radius: 4px;
-  border-left: 3px solid #8c7ae6;
-  margin: 8px 0 !important;
-  cursor: pointer;
-  transition: all 150ms;
-}
-
-.interactive-item:hover {
-  background: rgba(140, 122, 230, 0.2);
-  transform: translateX(4px);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 14px;
 }
 
 /* Lesson Navigation */

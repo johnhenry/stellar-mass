@@ -1,58 +1,63 @@
-import { useState, useEffect, useCallback } from 'react';
-import { getStorageItem, setStorageItem } from '../utils/localStorage';
+import { useCallback, useSyncExternalStore } from 'react';
 
 /**
- * Custom hook for syncing state with localStorage
- * Similar to useState but persists to localStorage
+ * useState that persists to localStorage.
  *
- * @param {string} key - localStorage key
- * @param {*} initialValue - default value if key doesn't exist
- * @returns {[value, setValue, removeValue]} - state value, setter, and remover
+ * The setter is stable, every component using a key sees the same value, and
+ * changes from other tabs are picked up. `initialValue` must be a constant.
  */
+const listeners = new Set();
+const cache = new Map();
+
+function subscribe(listener) {
+  listeners.add(listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', listener);
+  };
+}
+
+function read(key, initialValue) {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(key);
+  } catch {
+    // Storage can be blocked; fall back to what this page last wrote.
+    return cache.get(key)?.value ?? initialValue;
+  }
+  if (raw === null) return initialValue;
+  const hit = cache.get(key);
+  if (hit && hit.raw === raw) return hit.value;
+  let value = initialValue;
+  try {
+    value = JSON.parse(raw) ?? initialValue;
+  } catch {
+    // A damaged entry counts as no entry.
+  }
+  cache.set(key, { raw, value });
+  return value;
+}
+
 export function useLocalStorage(key, initialValue) {
-  // Get initial value from localStorage or use provided initial value
-  const [storedValue, setStoredValue] = useState(() => {
-    return getStorageItem(key, initialValue);
-  });
+  const value = useSyncExternalStore(subscribe, () => read(key, initialValue));
 
-  // Update localStorage whenever state changes
-  const setValue = useCallback((value) => {
-    try {
-      // Allow value to be a function like useState
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-
-      setStoredValue(valueToStore);
-      setStorageItem(key, valueToStore);
-    } catch (error) {
-      console.error(`Error setting localStorage key "${key}":`, error);
-    }
-  }, [key, storedValue]);
-
-  // Remove value from localStorage
-  const removeValue = useCallback(() => {
-    try {
-      setStoredValue(initialValue);
-      localStorage.removeItem(key);
-    } catch (error) {
-      console.error(`Error removing localStorage key "${key}":`, error);
-    }
-  }, [key, initialValue]);
-
-  // Sync state if localStorage changes in another tab
-  useEffect(() => {
-    const handleStorageChange = (e) => {
-      if (e.key === key && e.newValue !== null) {
-        try {
-          setStoredValue(JSON.parse(e.newValue));
-        } catch (error) {
-          console.error(`Error parsing localStorage change for "${key}":`, error);
-        }
+  const setValue = useCallback(
+    (next) => {
+      const previous = read(key, initialValue);
+      const stored = next instanceof Function ? next(previous) : next;
+      if (stored === previous) return;
+      const raw = JSON.stringify(stored);
+      cache.set(key, { raw, value: stored });
+      try {
+        localStorage.setItem(key, raw);
+      } catch (error) {
+        console.warn(`Could not save ${key}:`, error);
       }
-    };
+      listeners.forEach((listener) => listener());
+    },
+    [key, initialValue],
+  );
 
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, [key]);
-
-  return [storedValue, setValue, removeValue];
+  return [value, setValue];
 }

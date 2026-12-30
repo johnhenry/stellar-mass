@@ -17,7 +17,9 @@
         "",
         "This means:",
         "- A star with 2× the Sun's mass is about 11× brighter",
-        "- A star with 10× the Sun's mass is about 3,000× brighter!",
+        "- A star with 10× the Sun's mass is a few thousand times brighter!",
+        "",
+        "The exponent is not quite the same for all stars. It is about 4 for stars like the Sun and smaller for the lightest and heaviest ones, so this app uses a different power for each mass range.",
         "",
         "### Why Mass Matters",
         "",
@@ -27,7 +29,21 @@
         "- Faster fusion rates",
         "- Much greater energy output",
         "",
-        "**Try it:** Compare the Sun (1 M☉) to Sirius (2.1 M☉) and Betelgeuse (20 M☉). Notice how the more massive stars glow brighter!"
+        "**Try it:** Compare the Sun (1 M☉), Sirius (2.1 M☉) and Betelgeuse (about 18 M☉). Notice how the more massive stars are brighter! Betelgeuse has already left the main sequence and swollen into a red supergiant, which makes it brighter still."
+      ],
+      "actions": [
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        },
+        {
+          "label": "Show Sirius",
+          "preset": "Sirius"
+        },
+        {
+          "label": "Show Betelgeuse",
+          "preset": "Betelgeuse"
+        }
       ]
     },
     {
@@ -45,15 +61,17 @@
         "### Main Sequence: Stable Fusion",
         "",
         "Most of a star's life is spent fusing hydrogen into helium:",
-        "- Low-mass stars (< 0.5 M☉): Live for trillions of years",
-        "- Sun-like stars (0.5 - 8 M☉): Live for billions of years",
-        "- Massive stars (> 8 M☉): Live for just millions of years",
+        "- Low-mass stars (< 0.5 M☉): Live for hundreds of billions to trillions of years",
+        "- Middle-mass stars (0.5 - 8 M☉): Live from tens of millions to tens of billions of years",
+        "- Massive stars (> 8 M☉): Live from a few million to a few tens of millions of years",
         "",
         "### Death: How Stars End",
         "",
         "The star's final mass determines its fate:",
         "",
-        "**Low-mass stars (< 8 M☉):**",
+        "**The smallest stars (< 0.45 M☉):** should fade into white dwarfs without ever burning helium. None has had time to do it yet.",
+        "",
+        "**Low and middle-mass stars (0.45 - 8 M☉):**",
         "1. Expand into red giants",
         "2. Shed outer layers (planetary nebula)",
         "3. Leave behind a white dwarf",
@@ -64,10 +82,30 @@
         "3. Leave behind a neutron star",
         "",
         "**Very massive stars (> 20 M☉):**",
-        "1. Become hypergiants",
-        "2. Collapse directly into black holes",
+        "1. Become supergiants (the heaviest lose their outer layers first)",
+        "2. The core collapses into a black hole, sometimes with a supernova and sometimes with hardly any explosion",
+        "",
+        "The 8 and 20 M☉ boundaries are approximate.",
         "",
         "**Key insight:** More massive stars live fast and die young!"
+      ],
+      "actions": [
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        },
+        {
+          "label": "Show White Dwarf",
+          "preset": "White Dwarf"
+        },
+        {
+          "label": "Show Neutron Star",
+          "preset": "Neutron Star"
+        },
+        {
+          "label": "Show Black Hole",
+          "preset": "Black Hole"
+        }
       ]
     },
     {
@@ -89,9 +127,9 @@
         "### Temperature Requirements",
         "",
         "Fusion only happens at extreme temperatures:",
-        "- **10 million K**: Minimum for hydrogen fusion",
+        "- **About 4 million K**: Where hydrogen fusion gets going (the Sun's core is about 15 million K)",
         "- **100 million K**: Needed for helium fusion (red giants)",
-        "- **1 billion K**: Required for heavier element fusion (supergiants)",
+        "- **600 million K and more**: Carbon and heavier elements (supergiants)",
         "",
         "### Why Mass Controls Fusion",
         "",
@@ -106,6 +144,20 @@
         "- Massive stars (> 8 M☉) burn through fuel rapidly",
         "",
         "**Fun fact:** The Sun converts 600 million tons of hydrogen into helium every second!"
+      ],
+      "actions": [
+        {
+          "label": "Show Brown Dwarf",
+          "preset": "Brown Dwarf"
+        },
+        {
+          "label": "Show Red Dwarf",
+          "preset": "Red Dwarf"
+        },
+        {
+          "label": "Show Betelgeuse",
+          "preset": "Betelgeuse"
+        }
       ]
     },
     {
@@ -118,18 +170,18 @@
         "",
         "### Formation",
         "",
-        "When a star with 8-20 M☉ explodes as a supernova, the core collapses into a neutron star with about 1.4-3 M☉.",
+        "When a star with 8-20 M☉ explodes as a supernova, the core collapses into a neutron star with about 1.2-2 M☉.",
         "",
         "### Incredible Density",
         "",
         "In a neutron star:",
         "- Protons and electrons are crushed together into neutrons",
-        "- A city-sized sphere (20 km diameter) weighs as much as the Sun",
-        "- One teaspoon of neutron star material weighs 6 billion tons!",
+        "- A city-sized sphere (about 24 km across) holds more mass than the Sun",
+        "- One teaspoon of neutron star material would weigh several billion tons!",
         "",
         "### Extreme Properties",
         "",
-        "**Gravity:** Surface gravity is 200 billion times stronger than Earth's",
+        "**Gravity:** Surface gravity is over 100 billion times stronger than Earth's",
         "",
         "**Rotation:** Can spin hundreds of times per second (pulsars)",
         "",
@@ -137,11 +189,19 @@
         "",
         "**Temperature:** Surface can reach millions of degrees",
         "",
-        "### The Chandrasekhar Limit",
+        "### The Tolman-Oppenheimer-Volkoff Limit",
         "",
-        "Neutron stars can't exceed about 3 M☉. Beyond this limit, gravity overwhelms even neutron degeneracy pressure, and the star collapses into a black hole!",
+        "Neutron stars can't exceed about 2.2 M☉ (the exact value is still uncertain, and is below 3 M☉). Beyond this limit, gravity overwhelms even neutron degeneracy pressure and the forces between neutrons, and the star collapses into a black hole!",
         "",
-        "**Explore:** Set the mass to 1.5 M☉ to see a typical neutron star!"
+        "The similar limit for white dwarfs, about 1.4 M☉, is called the Chandrasekhar limit.",
+        "",
+        "**Explore:** Press \"Show Neutron Star\" to see what a 10 M☉ star leaves behind: about 1.3 M☉ in a ball 24 km across!"
+      ],
+      "actions": [
+        {
+          "label": "Show Neutron Star",
+          "preset": "Neutron Star"
+        }
       ]
     },
     {
@@ -155,8 +215,9 @@
         "### The Main Sequence",
         "",
         "Most stars (including our Sun) fall on a diagonal line called the main sequence:",
-        "- Lower left: Low-mass, cool, dim red dwarfs",
-        "- Upper right: High-mass, hot, bright blue stars",
+        "Temperature on an H-R diagram increases to the **left**, so:",
+        "- Upper left: High-mass, hot, bright blue stars",
+        "- Lower right: Low-mass, cool, dim red dwarfs",
         "",
         "### Off the Main Sequence",
         "",
@@ -180,6 +241,24 @@
         "- What kind of remnant it becomes",
         "",
         "**Key concept:** The H-R diagram tells the life story of stars based on their mass!"
+      ],
+      "actions": [
+        {
+          "label": "Show Red Dwarf",
+          "preset": "Red Dwarf"
+        },
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        },
+        {
+          "label": "Show Betelgeuse",
+          "preset": "Betelgeuse"
+        },
+        {
+          "label": "Show White Dwarf",
+          "preset": "White Dwarf"
+        }
       ]
     },
     {
@@ -206,8 +285,8 @@
         "",
         "- Earth: 11 km/s",
         "- Sun: 618 km/s",
-        "- Neutron star: ~200,000 km/s (2/3 the speed of light!)",
-        "- Black hole: > 300,000 km/s (faster than light - impossible!)",
+        "- Neutron star: ~150,000-200,000 km/s (half to two thirds of the speed of light!)",
+        "- Black hole: reaches 300,000 km/s, the speed of light, at the event horizon. Inside it, nothing can get out!",
         "",
         "### Orbital Effects",
         "",
@@ -221,6 +300,24 @@
         "Einstein discovered that massive objects slow down time! Near a black hole, time moves much slower than far away in space.",
         "",
         "**Thought experiment:** If you watched someone fall into a black hole, you'd see them slow down and freeze at the edge - but they'd feel themselves fall in normally!"
+      ],
+      "actions": [
+        {
+          "label": "Show Earth",
+          "preset": "Earth"
+        },
+        {
+          "label": "Show Sun",
+          "preset": "Sun"
+        },
+        {
+          "label": "Show Neutron Star",
+          "preset": "Neutron Star"
+        },
+        {
+          "label": "Show Black Hole",
+          "preset": "Black Hole"
+        }
       ]
     }
   ]

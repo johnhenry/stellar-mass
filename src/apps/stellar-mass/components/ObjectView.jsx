@@ -135,13 +135,26 @@ const canDrag = () => window.matchMedia?.('(pointer: fine)').matches ?? true;
 export default function ObjectView({ model, disk, moving }) {
   const look = useMemo(() => appearance(model), [model]);
   const [drag] = useState(canDrag);
+  const [onScreen, setOnScreen] = useState(true);
+  const [canvas, setCanvas] = useState(null);
+
+  // No point drawing frames nobody can see.
+  useEffect(() => {
+    if (!canvas || !window.IntersectionObserver) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [canvas]);
 
   return (
     <Canvas
       camera={{ position: [0, 2, 14.5], fov: 55 }}
-      frameloop={moving ? 'always' : 'demand'}
+      frameloop={moving && onScreen ? 'always' : 'demand'}
       dpr={[1, 2]}
-      onCreated={({ camera }) => camera.lookAt(0, 0, 0)}
+      onCreated={({ camera, gl }) => {
+        camera.lookAt(0, 0, 0);
+        setCanvas(gl.domElement);
+      }}
     >
       <ambientLight intensity={0.5} />
       <directionalLight position={[10, 10, 5]} intensity={0.8} />

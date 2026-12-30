@@ -513,7 +513,7 @@ export default function StellarMassApp() {
       backgroundColor: '#1a1a1c',
       color: '#e9e9ea',
       minHeight: '100vh',
-      padding: '80px 20px 20px 20px' // Add top padding for fixed nav
+      padding: '20px'
     }}>
       <div className="content-wrapper" ref={containerRef}>
         <header style={{

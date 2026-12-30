@@ -6,48 +6,100 @@
       "type": "multiple-choice",
       "question": "What is mass?",
       "options": [
-        { "id": "A", "text": "The amount of matter in an object", "correct": true },
-        { "id": "B", "text": "How bright something is", "correct": false },
-        { "id": "C", "text": "How hot something is", "correct": false },
-        { "id": "D", "text": "The size of an object", "correct": false }
+        {
+          "id": "A",
+          "text": "How bright something is"
+        },
+        {
+          "id": "B",
+          "text": "How hot something is"
+        },
+        {
+          "id": "C",
+          "text": "The amount of matter in an object"
+        },
+        {
+          "id": "D",
+          "text": "The size of an object"
+        }
       ],
-      "correctAnswer": "A"
+      "correctAnswer": "C",
+      "explanation": "Mass is how much matter there is. Size is different: a brown dwarf can be as small as Jupiter and dozens of times more massive."
     },
     {
       "id": "q-elem-2",
       "type": "multiple-choice",
       "question": "Why don't planets shine like stars?",
       "options": [
-        { "id": "A", "text": "They are too cold", "correct": false },
-        { "id": "B", "text": "They don't have enough mass to start fusion", "correct": true },
-        { "id": "C", "text": "They are made of different materials", "correct": false },
-        { "id": "D", "text": "They are too far from other stars", "correct": false }
+        {
+          "id": "A",
+          "text": "They don't have enough mass to start fusion"
+        },
+        {
+          "id": "B",
+          "text": "They are painted dark"
+        },
+        {
+          "id": "C",
+          "text": "They are made of rock only"
+        },
+        {
+          "id": "D",
+          "text": "They are too far from other stars"
+        }
       ],
-      "correctAnswer": "B"
+      "correctAnswer": "A",
+      "explanation": "Without enough mass, the core never gets hot and squeezed enough for fusion."
     },
     {
       "id": "q-elem-3",
       "type": "multiple-choice",
       "question": "What is a brown dwarf?",
       "options": [
-        { "id": "A", "text": "A very small planet", "correct": false },
-        { "id": "B", "text": "A failed star that's too small to sustain fusion", "correct": true },
-        { "id": "C", "text": "A dying star", "correct": false },
-        { "id": "D", "text": "A type of black hole", "correct": false }
+        {
+          "id": "A",
+          "text": "A very small planet"
+        },
+        {
+          "id": "B",
+          "text": "A dying star"
+        },
+        {
+          "id": "C",
+          "text": "A type of black hole"
+        },
+        {
+          "id": "D",
+          "text": "A failed star that's too small to keep hydrogen fusing"
+        }
       ],
-      "correctAnswer": "B"
+      "correctAnswer": "D",
+      "explanation": "Brown dwarfs have 0.013 to 0.08 M☉. They fuse a little deuterium for a while, then cool and fade."
     },
     {
       "id": "q-elem-4",
       "type": "multiple-choice",
       "question": "Which type of star lives the longest?",
       "options": [
-        { "id": "A", "text": "Massive blue stars", "correct": false },
-        { "id": "B", "text": "Sun-like yellow stars", "correct": false },
-        { "id": "C", "text": "Small red dwarf stars", "correct": true },
-        { "id": "D", "text": "All stars live the same amount of time", "correct": false }
+        {
+          "id": "A",
+          "text": "Massive blue stars"
+        },
+        {
+          "id": "B",
+          "text": "Small red dwarf stars"
+        },
+        {
+          "id": "C",
+          "text": "Sun-like yellow stars"
+        },
+        {
+          "id": "D",
+          "text": "All stars live the same amount of time"
+        }
       ],
-      "correctAnswer": "C"
+      "correctAnswer": "B",
+      "explanation": "Red dwarfs use their fuel very slowly, so they can last far longer than the universe has existed."
     }
   ]
 }
